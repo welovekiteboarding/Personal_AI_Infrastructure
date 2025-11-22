@@ -1,4 +1,4 @@
-#!/usr/bin/env bun
+#!/Users/welovekiteboarding/.bun/bin/bun
 
 /**
  * load-core-context.ts
@@ -43,7 +43,7 @@ async function main() {
     }
 
     // Get PAI directory from environment or use default
-    const paiDir = process.env.PAI_DIR || join(homedir(), '.claude');
+    const paiDir = process.env.PAI_DIR || '/Users/welovekiteboarding/.claude';
     const paiSkillPath = join(paiDir, 'skills/CORE/SKILL.md');
 
     // Verify PAI skill file exists

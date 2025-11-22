@@ -10,25 +10,45 @@ This guide will help you set up the Agent Observability system to monitor and vi
 
 ## 1. Environment Variable
 
-Add the PAI_DIR environment variable to your shell profile:
+Add the `PAI_DIR` environment variable to your shell profile.
 
-**For zsh users** (macOS default):
-```bash
-echo 'export PAI_DIR="$HOME/.claude"' >> ~/.zshrc
-source ~/.zshrc
-```
+<!-- PATCH START: Clarified PAI_DIR usage for full PAI vs standalone installs -->
 
-**For bash users**:
-```bash
-echo 'export PAI_DIR="$HOME/.claude"' >> ~/.bashrc
-source ~/.bashrc
-```
+There are **two installation modes**:
+
+- **Full PAI installation (recommended for this repo):**  
+  Follow the main PAI `README.md`, which defines `PAI_DIR` as the **PAI repository root**, e.g.:
+  ```bash
+  export PAI_DIR="/path/to/PAI"   # PAI repository root
+  ```
+  In your current setup this is already configured as:
+  ```bash
+  export PAI_DIR="$HOME/Development/Personal_AI_Infrastructure"
+  ```
+  All hooks and skills (including observability) resolve paths relative to this repo root. **Do not change this** for full PAI, or hooks and paths in `settings.json` will break.
+
+- **Standalone / generic Claude Code install (no full PAI repo):**  
+  You can treat `~/.claude` as your PAI root and set:
+
+<!-- PATCH END: Clarified PAI_DIR usage for full PAI vs standalone installs -->
+
+  **For zsh users** (macOS default):
+  ```bash
+  echo 'export PAI_DIR="$HOME/.claude"' >> ~/.zshrc
+  source ~/.zshrc
+  ```
+
+  **For bash users**:
+  ```bash
+  echo 'export PAI_DIR="$HOME/.claude"' >> ~/.bashrc
+  source ~/.bashrc
+  ```
 
 Verify it's set:
 ```bash
 echo $PAI_DIR
-# Should output: /Users/yourname/.claude
 ```
+<!-- PATCH END -->
 
 ## 2. Configure Hooks
 

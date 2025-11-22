@@ -4,7 +4,7 @@
     "MCP_API_KEY": "REDACTED",
     "DISABLE_INTERLEAVED_THINKING": "true",
     "DA": "Kai",
-    "PAI_DIR": "$HOME/.claude"
+    "PAI_DIR": "/Users/welovekiteboarding/.claude"
   },
   "permissions": {
     "allow": [
@@ -69,7 +69,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${PAI_DIR}/hooks/capture-all-events.ts --event-type PreToolUse"
+            "command": "/Users/welovekiteboarding/.claude/hooks/capture-all-events.ts --event-type PreToolUse"
           }
         ]
       }
@@ -80,21 +80,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${PAI_DIR}/hooks/capture-all-events.ts --event-type PostToolUse"
-          }
-        ]
-      }
-    ],
-    "SessionEnd": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "${PAI_DIR}/hooks/capture-session-summary.ts"
-          },
-          {
-            "type": "command",
-            "command": "${PAI_DIR}/hooks/capture-all-events.ts --event-type SessionEnd"
+            "command": "/Users/welovekiteboarding/.claude/hooks/capture-all-events.ts --event-type PostToolUse"
           }
         ]
       }
@@ -104,11 +90,11 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${PAI_DIR}/hooks/update-tab-titles.ts"
+            "command": "/Users/welovekiteboarding/.claude/hooks/update-tab-titles.ts"
           },
           {
             "type": "command",
-            "command": "${PAI_DIR}/hooks/capture-all-events.ts --event-type UserPromptSubmit"
+            "command": "/Users/welovekiteboarding/.claude/hooks/capture-all-events.ts --event-type UserPromptSubmit"
           }
         ]
       }
@@ -118,15 +104,15 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${PAI_DIR}/hooks/load-core-context.ts"
+            "command": "/Users/welovekiteboarding/.claude/hooks/load-core-context.ts"
           },
           {
             "type": "command",
-            "command": "${PAI_DIR}/hooks/initialize-pai-session.ts"
+            "command": "/Users/welovekiteboarding/.claude/hooks/initialize-pai-session.ts"
           },
           {
             "type": "command",
-            "command": "${PAI_DIR}/hooks/capture-all-events.ts --event-type SessionStart"
+            "command": "/Users/welovekiteboarding/.claude/hooks/capture-all-events.ts --event-type SessionStart"
           }
         ]
       }
@@ -136,11 +122,11 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${PAI_DIR}/hooks/stop-hook.ts"
+            "command": "/Users/welovekiteboarding/.claude/hooks/stop-hook.ts"
           },
           {
             "type": "command",
-            "command": "${PAI_DIR}/hooks/capture-all-events.ts --event-type Stop"
+            "command": "/Users/welovekiteboarding/.claude/hooks/capture-all-events.ts --event-type Stop"
           }
         ]
       }
@@ -150,11 +136,11 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${PAI_DIR}/hooks/subagent-stop-hook.ts"
+            "command": "/Users/welovekiteboarding/.claude/hooks/subagent-stop-hook.ts"
           },
           {
             "type": "command",
-            "command": "${PAI_DIR}/hooks/capture-all-events.ts --event-type SubagentStop"
+            "command": "/Users/welovekiteboarding/.claude/hooks/capture-all-events.ts --event-type SubagentStop"
           }
         ]
       }
@@ -165,11 +151,11 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${PAI_DIR}/hooks/context-compression-hook.ts"
+            "command": "/Users/welovekiteboarding/.claude/hooks/context-compression-hook.ts"
           },
           {
             "type": "command",
-            "command": "${PAI_DIR}/hooks/capture-all-events.ts --event-type PreCompact"
+            "command": "/Users/welovekiteboarding/.claude/hooks/capture-all-events.ts --event-type PreCompact"
           }
         ]
       }
@@ -177,7 +163,7 @@
   },
   "statusLine": {
     "type": "command",
-    "command": "bash ${PAI_DIR}/statusline-command.sh"
+    "command": "bash /Users/welovekiteboarding/.claude/statusline-command.sh"
   },
   "feedbackSurveyState": {
     "lastShownTime": 1754071370324

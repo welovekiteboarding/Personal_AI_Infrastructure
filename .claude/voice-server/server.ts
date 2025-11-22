@@ -79,7 +79,7 @@ async function generateSpeech(text: string, voiceId: string): Promise<ArrayBuffe
     },
     body: JSON.stringify({
       text: text,
-      model_id: 'eleven_monolingual_v1',
+      model_id: 'eleven_turbo_v2',
       voice_settings: {
         stability: 0.5,
         similarity_boost: 0.5,
@@ -190,7 +190,7 @@ async function sendNotification(
 
 // Rate limiting
 const requestCounts = new Map<string, { count: number; resetTime: number }>();
-const RATE_LIMIT = 10;
+const RATE_LIMIT = 1000;
 const RATE_WINDOW = 60000;
 
 function checkRateLimit(ip: string): boolean {
@@ -198,15 +198,28 @@ function checkRateLimit(ip: string): boolean {
   const record = requestCounts.get(ip);
 
   if (!record || now > record.resetTime) {
+    console.log(
+      `[rate-limit] NEW WINDOW ip=${ip} now=${now} window=${RATE_WINDOW}ms limit=${RATE_LIMIT}`
+    );
     requestCounts.set(ip, { count: 1, resetTime: now + RATE_WINDOW });
     return true;
   }
 
+  console.log(
+    `[rate-limit] ip=${ip} count=${record.count} resetTime=${record.resetTime} now=${now}`
+  );
+
   if (record.count >= RATE_LIMIT) {
+    console.warn(
+      `[rate-limit] BLOCKED ip=${ip} count=${record.count} limit=${RATE_LIMIT}`
+    );
     return false;
   }
 
   record.count++;
+  console.log(
+    `[rate-limit] ALLOW ip=${ip} newCount=${record.count} limit=${RATE_LIMIT}`
+  );
   return true;
 }
 
@@ -228,6 +241,9 @@ const server = serve({
       return new Response(null, { headers: corsHeaders, status: 204 });
     }
 
+    const ua = req.headers.get('user-agent') || 'unknown';
+    console.log(`[fetch] ip=${clientIp} ua=${ua} path=${url.pathname} method=${req.method}`);
+
     if (!checkRateLimit(clientIp)) {
       return new Response(
         JSON.stringify({ status: "error", message: "Rate limit exceeded" }),
@@ -239,6 +255,17 @@ const server = serve({
     }
 
     if (url.pathname === "/notify" && req.method === "POST") {
+      const ua = req.headers.get('user-agent') || 'unknown';
+      const cloned = req.clone();
+      let bodyPreview = "";
+      try {
+        const json = await cloned.json();
+        bodyPreview = JSON.stringify(json);
+      } catch {
+        bodyPreview = "<non-json>";
+      }
+      console.log(`[notify] ip=${clientIp} ua=${ua} body=${bodyPreview}`);
+
       try {
         const data = await req.json();
         const title = data.title || "PAI Notification";
